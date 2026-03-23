@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Drain Tracker
+
+My wife just recently had surgury and the aftercare included draining the surgerical drains and measuring the output. I did this using the paper form they provided but after the first day it dawned on me how important it was to properly monitor the output of liquid. After about 20 minutes, it made sense to build a simple small app that stores the data and outputs the data in a chart to better visualized the information.
+
+---
+
+## Features
+
+- Log drain output (mL) for up to 4 drains per day
+- Interactive line chart powered by Chart.js
+- Records table to view all submitted entries
+- Data persisted to a local JSON file across page refreshes
+- Reset button to clear all data
+
+---
+
+## Tech Stack
+
+- **[Next.js](https://nextjs.org/)** — React framework with App Router
+- **[TypeScript](https://www.typescriptlang.org/)** — Type safety throughout
+- **[Chart.js](https://www.chartjs.org/) + [react-chartjs-2](https://react-chartjs-2.js.org/)** — Line chart rendering
+- **[shadcn/ui](https://ui.shadcn.com/)** — UI components (Button, Input, Table, Calendar, Popover)
+- **[date-fns](https://date-fns.org/)** — Date formatting
+- **[Next.js API Routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes)** — Server-side file persistence
+
+
 
 ## Getting Started
 
-First, run the development server:
+
+### Installation
+
+```bash
+git clone <your-repo-url>
+cd drain-tracker
+npm install
+```
+
+### Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How It Works
 
-## Learn More
+### Submitting an Entry
 
-To learn more about Next.js, take a look at the following resources:
+1. Pick a date using the calendar popover
+2. Enter drain amounts (in mL) for any drains that apply — empty fields are recorded as `null`
+3. Click **Submit** — the entry is saved to `data/entries.json` and the chart updates immediately
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Viewing Records
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Click **View Records** to toggle a table showing all submitted entries sorted by date. Empty drain fields display as `—`.
 
-## Deploy on Vercel
+### Resetting Data
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Click **Reset** to clear all entries. This wipes `data/entries.json` back to an empty array and clears the chart and table.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Data Persistence
+
+Entries are stored in `data/entries.json` at the project root via three API endpoints:
+
+| Method   | Endpoint        | Action                        |
+|----------|-----------------|-------------------------------|
+| `GET`    | `/api/entries`  | Load all entries              |
+| `POST`   | `/api/entries`  | Append and save a new entry   |
+| `DELETE` | `/api/entries`  | Wipe all entries              |
+
+The `data/` directory and `entries.json` file are created automatically on first run if they don't exist.
+
+> **Note:** Add `data/` to your `.gitignore` to avoid committing patient data to version control.
+
+```
+# .gitignore
+data/
+```
