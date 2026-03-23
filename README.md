@@ -32,7 +32,7 @@ My wife just recently had surgury and the aftercare included draining the surger
 
 ```bash
 git clone <your-repo-url>
-cd drain-tracker
+cd surgery-drain-monitor
 npm install
 ```
 

@@ -6,7 +6,6 @@ import { type ChartData } from "chart.js";
 import Chart from "./Chart/chart";
 import DataInputFields, { DrainEntry } from "./DataInput/dataInputGroup";
 import { TableRecords } from "./dataTable/table";
-import { Button } from "@/components/ui/button";
 
 export default function DrainTracker() {
   const [entries, setEntries] = useState<DrainEntry[]>([]);
